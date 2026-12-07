@@ -7,6 +7,7 @@ import Abstract from './components/sections/Abstract.vue'
 import Motivation from './components/sections/Motivation.vue'
 import Method from './components/sections/Method.vue'
 import Experiments from './components/sections/Experiments.vue'
+import Analysis from './components/sections/Analysis.vue'
 import Citation from './components/sections/Citation.vue'
 import Credits from './components/Credits.vue'
 import Footer from './components/sections/Footer.vue'
@@ -18,6 +19,7 @@ const sections = [
   { id: 'motivation', label: 'Motivation' },
   { id: 'method', label: 'Method' },
   { id: 'experiments', label: 'Experiments' },
+  { id: 'analysis', label: 'Analysis' },
   { id: 'citation', label: 'BibTeX' },
 ]
 </script>
@@ -35,6 +37,7 @@ const sections = [
         <Motivation />
         <Method />
         <Experiments />
+        <Analysis />
         <Citation />
         <Credits role-text="a co-first author (second in author order)" />
       </div>

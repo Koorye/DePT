@@ -75,6 +75,24 @@ const notes = {
       gloss: 'Image-classification benchmarks used for the base-to-new generalization experiments.',
     },
   ],
+  analysis: [
+    {
+      term: 'Ablation',
+      gloss: 'Component-wise test with CoOp on 11 datasets: CAT head, then test-time fusion, added one at a time.',
+    },
+    {
+      term: 'λ (lambda)',
+      gloss: 'The balance between the CAT and ITM losses; the paper finds λ = 0.7 best across datasets.',
+    },
+    {
+      term: 'Cross-dataset',
+      gloss: 'Train on ImageNet and test on ten other datasets, testing distribution shift rather than only new classes.',
+    },
+    {
+      term: 'Failure case',
+      gloss: 'OxfordPets is the main negative result; DePT does not clearly improve most baselines there.',
+    },
+  ],
   citation: [
     {
       term: 'BibTeX',

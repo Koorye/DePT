@@ -48,7 +48,7 @@ const stats = [
     sub: 'CoOp · CoCoOp · KgCoOp · MaPLe · VPT · PromptSRC',
   },
   { value: '+2.05%', label: 'New-Task Accuracy', sub: 'up to, vs. baseline' },
-  { value: '+1.45%', label: 'Harmonic Mean', sub: 'on the CoOp baseline' },
+  { value: '+2.11%', label: 'Harmonic Mean', sub: 'on the CoOp baseline' },
   { value: '11', label: 'Datasets', sub: 'image classification benchmarks' },
 ]
 </script>
