@@ -8,7 +8,7 @@ const base = import.meta.env.BASE_URL
 <template>
   <section id="experiments" class="sec">
     <SectionHead
-      index="05"
+      index="04"
       kicker="Experiments"
       title="Consistent gains across six baselines"
       lede="Eleven datasets, six prompt-tuning methods, and no base–new tradeoff."
@@ -20,7 +20,7 @@ const base = import.meta.env.BASE_URL
           width="454" height="434" loading="lazy" decoding="async" />
       </div>
       <figcaption class="fig__cap">
-        <span class="fig__label">Fig. 04</span>
+        <span class="fig__label">Fig. 03</span>
         <div class="fig__text"><experiment /></div>
       </figcaption>
     </figure>
@@ -31,7 +31,7 @@ const base = import.meta.env.BASE_URL
           width="1001" height="825" loading="lazy" decoding="async" />
       </div>
       <figcaption class="fig__cap">
-        <span class="fig__label">Fig. 05</span>
+        <span class="fig__label">Fig. 04</span>
         <div class="fig__text"><experiment2 /></div>
       </figcaption>
     </figure>

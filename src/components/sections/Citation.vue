@@ -42,7 +42,7 @@ const copy = async () => {
 <template>
   <section id="citation" class="sec">
     <SectionHead
-      index="06"
+      index="05"
       kicker="Citation"
       title="BibTeX"
       lede="If DePT is useful in your work, please cite the CVPR 2024 paper."

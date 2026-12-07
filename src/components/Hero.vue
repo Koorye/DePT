@@ -3,6 +3,7 @@
  * The cover: title block and authors, then the key numbers, the news line
  * and the paper actions underneath. DePT has no overview film.
  */
+import HeroPoster from './HeroPoster.vue'
 import { PAPER_ACTIONS } from '../data/paper'
 
 const authors = [
@@ -73,6 +74,13 @@ const stats = [
 
       <p class="hero__notes">*Equal contribution &nbsp;·&nbsp; †Corresponding author</p>
     </div>
+
+    <HeroPoster
+      alt="DePT overview poster"
+      :width="2000"
+      :height="1212"
+      caption="The full argument, method and results on one CVPR 2024 sheet."
+    />
 
     <div class="stats shell" aria-label="Key results">
       <div v-for="stat in stats" :key="stat.label" class="stat">

@@ -7,7 +7,7 @@ const base = import.meta.env.BASE_URL
 <template>
   <section id="motivation" class="sec">
     <SectionHead
-      index="03"
+      index="02"
       kicker="Motivation"
       title="Why prompt tuning hits a tradeoff"
       lede="Base-specific knowledge floods the feature channels, and new-task accuracy pays for it."
@@ -19,7 +19,7 @@ const base = import.meta.env.BASE_URL
           width="1113" height="264" loading="lazy" decoding="async" />
       </div>
       <figcaption class="fig__cap">
-        <span class="fig__label">Fig. 02</span>
+        <span class="fig__label">Fig. 01</span>
         <span class="fig__text">
           Channel Importance (CI) scores for base and new tasks on FGVC-Aircraft (a–b) and
           EuroSAT (c–d). Prompt tuning shifts channel importance toward base-specific knowledge;

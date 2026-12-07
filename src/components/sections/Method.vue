@@ -7,7 +7,7 @@ const base = import.meta.env.BASE_URL
 <template>
   <section id="method" class="sec">
     <SectionHead
-      index="04"
+      index="03"
       kicker="Method"
       title="Decouple the base, preserve the shared"
       lede="A channel-adjusted head isolates base-specific knowledge while the ITM head keeps task-shared features intact."
@@ -19,7 +19,7 @@ const base = import.meta.env.BASE_URL
           width="1543" height="529" loading="lazy" decoding="async" />
       </div>
       <figcaption class="fig__cap">
-        <span class="fig__label">Fig. 03</span>
+        <span class="fig__label">Fig. 02</span>
         <span class="fig__text">
           During prompt tuning on the base task, the ITM head keeps task-shared knowledge while
           the CAT head decouples base-specific knowledge into an isolated feature space. On the

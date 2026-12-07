@@ -3,7 +3,6 @@ import SiteNav from './components/SiteNav.vue'
 import Hero from './components/Hero.vue'
 import SiteToc from './components/SiteToc.vue'
 import SiteNotes from './components/SiteNotes.vue'
-import Poster from './components/sections/Poster.vue'
 import Abstract from './components/sections/Abstract.vue'
 import Motivation from './components/sections/Motivation.vue'
 import Method from './components/sections/Method.vue'
@@ -14,7 +13,6 @@ import BackTop from './components/BackTop.vue'
 import { PAPER_ACTIONS } from './data/paper'
 
 const sections = [
-  { id: 'poster', label: 'Poster' },
   { id: 'abstract', label: 'Abstract' },
   { id: 'motivation', label: 'Motivation' },
   { id: 'method', label: 'Method' },
@@ -32,7 +30,6 @@ const sections = [
     <div class="shell doc">
       <SiteToc :sections="sections" />
       <div class="doc__body">
-        <Poster />
         <Abstract />
         <Motivation />
         <Method />

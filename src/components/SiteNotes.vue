@@ -15,16 +15,6 @@ const props = defineProps({
 })
 
 const notes = {
-  poster: [
-    {
-      term: 'CVPR 2024',
-      gloss: 'The paper is published at CVPR 2024; the poster condenses the motivation, method and results.',
-    },
-    {
-      term: 'DePT',
-      gloss: 'Decoupled Prompt Tuning — a prompt-tuning framework that separates base-specific from task-shared knowledge.',
-    },
-  ],
   abstract: [
     {
       term: 'Base-New Tradeoff',
