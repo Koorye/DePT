@@ -1,0 +1,123 @@
+/* ============================================================
+   Project-page design tokens
+   Shared by the PCD / InSpire / SkipTuning / DePT project pages.
+   The palette and type scale follow the HumanCOIN display system:
+   one white sheet, hairlines instead of cards, a single grotesque.
+   ============================================================ */
+
+:root {
+  /* ---- Families ---- */
+  --ff-sans: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --ff-display: 'Montserrat', 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --ff-mono: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas,
+    'Liberation Mono', monospace;
+
+  /* ---- Type scale ---- */
+  --fs-micro: 0.8125rem;   /* 13px — captions, labels */
+  --fs-small: 0.875rem;    /* 14px — secondary prose */
+  --fs-body: 1rem;         /* 16px — body copy */
+  --fs-lead: 1.0625rem;    /* 17px — lead paragraph */
+  --fs-h3: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+  --fs-h2: clamp(1.7rem, 1.4rem + 1.2vw, 2.25rem);
+  --fs-h1: clamp(2rem, 1.55rem + 2.3vw, 3.3rem);
+  --fs-stat: clamp(1.9rem, 1.55rem + 1.5vw, 2.5rem);
+
+  /* ---- Line heights ---- */
+  --lh-tight: 1.08;
+  --lh-heading: 1.2;
+  --lh-body: 1.7;
+
+  /* ---- Neutrals ---- */
+  --paper: #ffffff;
+  --surface: #f7fafc;
+  --surface-2: #eef5fb;
+  --line: #e8eef4;
+  --line-strong: #d3dfe9;
+  --ink: #14202b;
+  --ink-body: #2b3a47;
+  --ink-soft: #55666f;
+  --ink-mute: #64757f;
+
+  /* ---- Accents (all AA on white as text) ---- */
+  --accent: #1f5f96;
+  --accent-deep: #174a75;
+  --accent-tint: #eaf2f8;
+  --teal: #0f6f68;
+  --teal-tint: #e4f2ef;
+  --violet: #6a4c9c;
+  --amber: #8a6136;
+  --rose: #99505b;
+  --rose-tint: #f8edef;
+
+  /* ---- Layout ----
+     The article (and the cover film) share --article-w. The contents and
+     notes rails live in the gutters outside that measure. Below 1360px the
+     gutters disappear, the article takes the width back and the contents
+     becomes a strip above it. */
+  --nav-h: 60px;
+  --shell: 1200px;
+  --article-w: clamp(960px, 100vw - 480px, 1120px);
+  --toc-w: 168px;
+  --toc-gap: 18px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --section-y: clamp(2.6rem, 2rem + 2vw, 4.2rem);
+
+  /* ---- Radii ---- */
+  --r-xs: 3px;
+  --r-sm: 5px;
+  --r-md: 9px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+
+  /* ---- Elevation ---- */
+  --e-1: 0 1px 2px rgba(20, 32, 43, 0.05), 0 1px 3px rgba(20, 32, 43, 0.04);
+  --e-2: 0 2px 6px rgba(20, 32, 43, 0.05), 0 10px 28px rgba(20, 32, 43, 0.07);
+  --e-3: 0 6px 16px rgba(20, 32, 43, 0.07), 0 24px 60px rgba(20, 32, 43, 0.1);
+
+  /* ---- Motion ---- */
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 380ms;
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ---- Focus ---- */
+  --focus: 2px solid var(--accent);
+  --focus-offset: 3px;
+}
+
+/* ---- Fonts, self-hosted ----
+   Jost carries body copy, Montserrat the display sizes; the pair the
+   reference page (HumanCOIN) sets its research reading in. Both are
+   variable, Latin-subset files, so CJK falls through to the system face. */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/jost-var-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/montserrat-var-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Below this width there is no gutter left for the two rails: the article
+   takes the width back and the contents turns into a strip above it. */
+@media (max-width: 1359px) {
+  :root {
+    --article-w: 100vw;
+  }
+}

@@ -1,79 +1,80 @@
 <script setup>
-import experiment from '../mds/experiment.mdx';
-import experiment2 from '../mds/experiment2.mdx';
+import experiment from '../mds/experiment.mdx'
+import experiment2 from '../mds/experiment2.mdx'
+import SectionHead from '../SectionHead.vue'
+const base = import.meta.env.BASE_URL
 </script>
 
 <template>
-  <div id="experiments" v-animate-onscroll="'animated fadeInUp'">
-    <el-row justify="center">
-        <el-col :xs="28" :sm="24" :md="20" :lg="16" :xl="12">
-            <h1 class="title">Experiment</h1>
-            <div class="caption-box">
-                <el-image src="./exp1.png" class="caption-img" fit="cover" />
-                <experiment class="caption-text" />
-            </div>
-            <el-image src="./exp2.png" class="figure-img" fit="cover" />
-            <experiment2 class="figure-text" />
-        </el-col>
-    </el-row>
+  <section id="experiments" class="sec">
+    <SectionHead
+      index="05"
+      kicker="Experiments"
+      title="Consistent gains across six baselines"
+      lede="Eleven datasets, six prompt-tuning methods, and no base–new tradeoff."
+    />
 
-  </div>
+    <figure class="fig exp-lead">
+      <div class="fig__frame">
+        <img :src="base + 'exp1.png'" alt="Base versus new accuracy for six prompt-tuning baselines with and without DePT"
+          width="454" height="434" loading="lazy" decoding="async" />
+      </div>
+      <figcaption class="fig__cap">
+        <span class="fig__label">Fig. 04</span>
+        <div class="fig__text"><experiment /></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig exp-wide">
+      <div class="fig__frame">
+        <img :src="base + 'exp2.png'" alt="Per-dataset base, new and harmonic-mean accuracy for six prompt-tuning baselines with and without DePT across 11 datasets"
+          width="1001" height="825" loading="lazy" decoding="async" />
+      </div>
+      <figcaption class="fig__cap">
+        <span class="fig__label">Fig. 05</span>
+        <div class="fig__text"><experiment2 /></div>
+      </figcaption>
+    </figure>
+  </section>
 </template>
 
 <style scoped>
-
-.title {
-  margin-bottom: 20px;
+.exp-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(1.6rem, 4vw, 3rem);
+  align-items: center;
+  margin-top: 1rem;
 }
 
-/* 图 1：与文字左右排版 */
-.caption-box {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 28px;
-    margin: 20px 0;
+.exp-lead .fig__frame {
+  max-width: 430px;
 }
 
-.caption-img {
-    width: 120%;
-    max-width: 460px;
-    border-radius: 12px;
-    border: 1px solid var(--pcd-border);
-    box-shadow: var(--pcd-shadow-soft);
+.exp-lead .fig__cap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0;
 }
 
-.caption-text {
-    margin: 0;
+.exp-lead .fig__text {
+  font-size: var(--fs-small);
+  line-height: 1.65;
 }
 
-/* 后续图：全栏 + 下方配文字 */
-.figure-img {
-    width: 100%;
-    margin: 20px 0 0;
-    border-radius: 12px;
-    border: 1px solid var(--pcd-border);
-    box-shadow: var(--pcd-shadow-soft);
+.exp-wide {
+  margin-top: clamp(2rem, 4vw, 3rem);
 }
 
-.figure-text {
-    margin: 16px 0 20px;
-}
-
-@media (max-width: 992px) {
-  .caption-box {
-    flex-direction: column;
-    gap: 16px;
+@media (max-width: 900px) {
+  .exp-lead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
   }
 
-  .caption-img {
-    width: 100%;
+  .exp-lead .fig__frame {
     max-width: 100%;
   }
-
-  .caption-text {
-    margin: 0;
-  }
 }
-
 </style>

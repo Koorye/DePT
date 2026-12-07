@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://koorye.github.io/DePT/sitemap.xml

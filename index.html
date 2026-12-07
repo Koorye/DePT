@@ -1,29 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-    <!-- The loading of KaTeX is deferred to speed up page rendering -->
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
+    <!-- Primary -->
+    <title>DePT: Decoupled Prompt Tuning — CVPR 2024</title>
+    <meta
+      name="description"
+      content="DePT breaks the Base-New Tradeoff in prompt tuning by decoupling base-specific knowledge from feature channels. It improves six prompt-tuning baselines across 11 datasets with negligible extra cost. CVPR 2024."
+    />
+    <meta
+      name="keywords"
+      content="DePT, Decoupled Prompt Tuning, prompt tuning, Base-New Tradeoff, channel bias, CAT head, vision-language models, CLIP, zero-shot generalization, transfer learning, CVPR 2024"
+    />
+    <meta
+      name="author"
+      content="Ji Zhang, Shihan Wu, Lianli Gao, Heng Tao Shen, Jingkuan Song"
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="canonical" href="https://koorye.github.io/DePT/" />
+    <link rel="alternate" hreflang="en" href="https://koorye.github.io/DePT/" />
+    <link rel="alternate" type="application/pdf" href="https://arxiv.org/pdf/2309.07439" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="./sitemap.xml" />
 
-    <!-- To automatically render math in text elements, include the auto-render extension: -->
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"
-        onload="renderMathInElement(document.body);"></script>
-    
-    <!-- 注意：animate.css 保持关闭。v-animate-onscroll 的类名依赖此样式，一旦启用，
-         CDN 加载失败会导致所有带动画的区块停留在透明状态（内容不可见）。 -->
-    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@3.5.2/animate.min.css"> -->
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="DePT · Decoupled Prompt Tuning" />
+    <meta property="og:title" content="DePT: Decoupled Prompt Tuning — CVPR 2024" />
+    <meta
+      property="og:description"
+      content="A prompt-tuning framework that decouples base-specific knowledge from feature channels to break the Base-New Tradeoff. CVPR 2024."
+    />
+    <meta property="og:url" content="https://koorye.github.io/DePT/" />
+    <meta property="og:image" content="https://koorye.github.io/DePT/og-cover.jpg" />
+    <meta property="og:image:secure_url" content="https://koorye.github.io/DePT/og-cover.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="DePT: Decoupled Prompt Tuning — CVPR 2024"
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta property="article:published_time" content="2024-06-17T00:00:00+00:00" />
+    <meta property="article:author" content="Ji Zhang" />
+    <meta property="article:author" content="Shihan Wu" />
+    <meta property="article:author" content="Lianli Gao" />
+    <meta property="article:author" content="Heng Tao Shen" />
+    <meta property="article:author" content="Jingkuan Song" />
+    <meta property="article:tag" content="Prompt tuning" />
+    <meta property="article:tag" content="Vision-language models" />
+    <meta property="article:tag" content="Base-new tradeoff" />
 
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans&family=Inter:wght@400;500;600;700&family=Noto+Sans&display=swap" rel="stylesheet">
-    
-    <meta charset="UTF-8">
-    <meta name="keywords" content="DePT, Decoupled Prompt Tuning, Prompt Tuning, Base-New Tradeoff">
-    <meta name="description" content="DePT: Decoupled Prompt Tuning">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DePT: Decoupled Prompt Tuning</title>
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DePT: Decoupled Prompt Tuning — CVPR 2024" />
+    <meta
+      name="twitter:description"
+      content="A prompt-tuning framework that decouples base-specific knowledge from feature channels to break the Base-New Tradeoff. CVPR 2024."
+    />
+    <meta name="twitter:image" content="https://koorye.github.io/DePT/og-cover.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="DePT: Decoupled Prompt Tuning — CVPR 2024"
+    />
+
+    <!-- Highwire / Google Scholar -->
+    <meta name="citation_title" content="DePT: Decoupled Prompt Tuning" />
+    <meta name="citation_author" content="Zhang, Ji" />
+    <meta name="citation_author" content="Wu, Shihan" />
+    <meta name="citation_author" content="Gao, Lianli" />
+    <meta name="citation_author" content="Shen, Heng Tao" />
+    <meta name="citation_author" content="Song, Jingkuan" />
+    <meta name="citation_publication_date" content="2024/06/17" />
+    <meta
+      name="citation_conference_title"
+      content="IEEE/CVF Conference on Computer Vision and Pattern Recognition"
+    />
+    <meta name="citation_firstpage" content="12924" />
+    <meta name="citation_lastpage" content="12933" />
+    <meta name="citation_arxiv_id" content="2309.07439" />
+    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2309.07439" />
+    <meta
+      name="citation_keywords"
+      content="Decoupled Prompt Tuning; prompt tuning; Base-New Tradeoff; vision-language models; CVPR 2024"
+    />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "@id": "https://koorye.github.io/DePT/#paper",
+        "headline": "DePT: Decoupled Prompt Tuning",
+        "name": "DePT: Decoupled Prompt Tuning",
+        "description": "DePT breaks the Base-New Tradeoff in prompt tuning by decoupling base-specific knowledge from feature channels, improving six prompt-tuning baselines across 11 datasets with negligible extra cost.",
+        "abstract": "This work breaks through the Base-New Tradeoff (BNT) dilemma in prompt tuning, i.e., the better the tuned model generalizes to the base (or target) task, the worse it generalizes to new tasks, and vice versa. Through an in-depth analysis of the learned features of the base and new tasks, we observe that the BNT stems from a channel bias issue — the vast majority of feature channels are occupied by base-specific knowledge, leading to the collapse of task-shared knowledge important to new tasks. To address this, we propose the Decoupled Prompt Tuning (DePT) framework, which decouples base-specific knowledge from feature channels into an isolated feature space during prompt tuning, so as to maximally preserve task-shared knowledge in the original feature space for achieving better zero-shot generalization on new tasks. Importantly, DePT is orthogonal to existing prompt tuning approaches and can enhance them with negligible additional computational cost. Extensive experiments on 11 datasets show the strong flexibility and effectiveness of DePT.",
+        "url": "https://koorye.github.io/DePT/",
+        "mainEntityOfPage": "https://koorye.github.io/DePT/",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://koorye.github.io/DePT/og-cover.jpg",
+          "width": 1200,
+          "height": 630
+        },
+        "datePublished": "2024-06-17",
+        "inLanguage": "en",
+        "identifier": "arXiv:2309.07439",
+        "author": [
+          { "@type": "Person", "name": "Ji Zhang" },
+          { "@type": "Person", "name": "Shihan Wu" },
+          { "@type": "Person", "name": "Lianli Gao" },
+          { "@type": "Person", "name": "Heng Tao Shen" },
+          { "@type": "Person", "name": "Jingkuan Song" }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+        },
+        "isPartOf": {
+          "@type": "PublicationIssue",
+          "name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2024)"
+        },
+        "about": [
+          "Prompt tuning",
+          "Vision-language models",
+          "Base-New Tradeoff",
+          "Feature decoupling"
+        ],
+        "keywords": [
+          "DePT",
+          "Decoupled Prompt Tuning",
+          "prompt tuning",
+          "Base-New Tradeoff",
+          "channel bias",
+          "CAT head",
+          "vision-language models",
+          "CVPR 2024"
+        ],
+        "sameAs": [
+          "https://arxiv.org/abs/2309.07439",
+          "https://github.com/Koorye/DePT"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="app"></div>
-    <script type="module" src="src/main.js"></script>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>

@@ -1,135 +1,138 @@
-<script>
-import { CopyDocument } from '@element-plus/icons-vue'
+<script setup>
+import { ref } from 'vue'
+import SectionHead from '../SectionHead.vue'
 
-export default {
-  components: { CopyDocument },
-  data() {
-    return {
-      bibtex: [
-        "@inproceedings{zhang2024dept,",
-        "    title={DePT: Decoupled Prompt Tuning},",
-        "    author={Zhang, Ji and Wu, Shihan and Gao, Lianli and Shen, Heng Tao and Song, Jingkuan},",
-        "    booktitle={IEEE/CVF Conference on Computer Vision and Pattern Recognition},",
-        "    year={2024},",
-        "    pages={12924--12933}",
-        "}",
-      ],   }
-  },
-  methods: {
-    copyVal() {
-      let oInput = document.createElement('textarea');
-      let text = document.getElementById('bibtex').innerText;
-      oInput.value = text;
-      document.body.appendChild(oInput);
-      oInput.select();
-      document.execCommand('Copy');
-      this.$message.success('Copy Successfully');
-      oInput.remove();
-    }
-  }
+const bibtex = `@inproceedings{zhang2024dept,
+    title={DePT: Decoupled Prompt Tuning},
+    author={Zhang, Ji and Wu, Shihan and Gao, Lianli and Shen, Heng Tao and Song, Jingkuan},
+    booktitle={IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+    year={2024},
+    pages={12924--12933}
+}`
+
+const copied = ref(false)
+let timer = null
+
+const fallbackCopy = () => {
+  const area = document.createElement('textarea')
+  area.value = bibtex
+  area.setAttribute('readonly', '')
+  area.style.position = 'fixed'
+  area.style.opacity = '0'
+  document.body.appendChild(area)
+  area.select()
+  document.execCommand('copy')
+  document.body.removeChild(area)
 }
 
+const copy = async () => {
+  try {
+    await navigator.clipboard.writeText(bibtex)
+  } catch {
+    fallbackCopy()
+  }
+  copied.value = true
+  clearTimeout(timer)
+  timer = setTimeout(() => {
+    copied.value = false
+  }, 2000)
+}
 </script>
 
 <template>
-  <div id="citation" v-animate-onscroll="'animated fadeInUp'">
-      
-      <el-row justify="center">
-        <h1 class="section-title">BibTeX</h1>
-      </el-row>
-      
-      <el-row justify="center">
-        <el-col class='bibtex' :xs="28" :sm="24" :md="20" :lg="16" :xl="12" @click="copyVal()" >
-          <div class="bibtex-head">
-            <span class="copy-tip">Click anywhere to copy BibTeX</span>
-            <span class="copy-btn">
-              <el-icon :size="14"><CopyDocument /></el-icon>
-              Copy
-            </span>
-          </div>
-          <el-row>
-              <el-scrollbar style="margin: 0px 20px 5px 20px;">
-                <pre id="bibtex"><code v-for="b in bibtex">{{ b }}<br/></code></pre>
-              </el-scrollbar>
-          </el-row>
-        </el-col>
-      </el-row>
+  <section id="citation" class="sec">
+    <SectionHead
+      index="06"
+      kicker="Citation"
+      title="BibTeX"
+      lede="If DePT is useful in your work, please cite the CVPR 2024 paper."
+    />
 
-  </div>
+    <div class="cite">
+      <div class="cite__bar">
+        <span class="cite__file">dept.bib</span>
+        <button class="cite__copy" type="button" @click="copy">
+          <svg v-if="!copied" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="5.5" y="5.5" width="8" height="8" rx="1" fill="none" stroke="currentColor"
+              stroke-width="1.3" />
+            <path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2" fill="none"
+              stroke="currentColor" stroke-width="1.3" />
+          </svg>
+          <svg v-else viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          {{ copied ? 'Copied' : 'Copy' }}
+        </button>
+      </div>
+      <pre class="cite__pre"><code>{{ bibtex }}</code></pre>
+    </div>
+    <p class="sr-only" aria-live="polite">{{ copied ? 'BibTeX copied to clipboard' : '' }}</p>
+  </section>
 </template>
 
 <style scoped>
-
-/* 卡片属性 */
-.bibtex {
-  margin: 20px 0px;
-  padding-top: 5px;
-  background: #ffffff;
-  border: 1px solid var(--pcd-border);
-  border-radius: 14px;
-  cursor: copy;
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
+.cite {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  overflow: hidden;
 }
 
-/* 卡片悬浮 */
-.bibtex:hover {
-  box-shadow: var(--pcd-shadow-lift);
-  transform: translateY(-2px);
-}
-
-/* 卡片点击 */
-.bibtex:active{
-  box-shadow: var(--pcd-shadow-soft);
-}
-
-/* 卡片头部：提示 + 复制按钮 */
-.bibtex-head {
+.cite__bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 20px 0;
+  padding: 0.55rem 0.75rem 0.55rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
 }
 
-.copy-tip {
-  color: var(--pcd-muted);
-  font-family: 'Google Sans', sans-serif;
-  font-size: 14px;
-  transition: color 0.2s ease;
+.cite__file {
+  color: var(--ink-mute);
+  font-family: var(--ff-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
 }
 
-.bibtex:hover .copy-tip {
-  color: var(--pcd-accent);
-}
-
-.copy-btn {
+.cite__copy {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: rgba(50, 115, 220, 0.08);
-  color: var(--pcd-accent);
-  font-family: 'Google Sans', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  transition: background 0.2s ease, color 0.2s ease;
+  gap: 0.35rem;
+  padding: 0.32rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-xs);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-family: var(--ff-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease);
 }
 
-.bibtex:hover .copy-btn {
-  background: var(--pcd-accent);
-  color: #ffffff;
+.cite__copy:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
-pre {
-  border: none;
-  border-radius: 0px;
-  padding: 10px;
-  background: none;
+.cite__copy svg {
+  width: 12px;
+  height: 12px;
 }
 
-pre code {
-  font-size: 18px;
-  background: none;
+.cite__pre {
+  margin: 0;
+  padding: 1.1rem 1.25rem;
+  overflow-x: auto;
+  color: var(--ink-body);
+  font-family: var(--ff-mono);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  tab-size: 2;
 }
 
+.cite__pre code {
+  font-family: inherit;
+}
 </style>

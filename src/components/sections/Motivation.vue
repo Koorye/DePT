@@ -1,30 +1,41 @@
 <script setup>
-import motivation from '../mds/motivation.mdx';
+import motivation from '../mds/motivation.mdx'
+import SectionHead from '../SectionHead.vue'
+const base = import.meta.env.BASE_URL
 </script>
 
 <template>
-  <div v-animate-onscroll="'animated fadeInUp'">
-    <el-row justify="center">
-        <el-col :xs="28" :sm="24" :md="20" :lg="16" :xl="12">
-          <h1>Motivation</h1>
-            <el-image src="./motivation.png" class="caption-img" fit="cover" />
-            <div class="caption-text">
-                <motivation />
-            </div>
-        </el-col>
-    </el-row>
+  <section id="motivation" class="sec">
+    <SectionHead
+      index="03"
+      kicker="Motivation"
+      title="Why prompt tuning hits a tradeoff"
+      lede="Base-specific knowledge floods the feature channels, and new-task accuracy pays for it."
+    />
 
-  </div>
+    <figure class="fig">
+      <div class="fig__frame">
+        <img :src="base + 'motivation.png'" alt="Channel importance across feature channels for base and new tasks on FGVC-Aircraft and EuroSAT"
+          width="1113" height="264" loading="lazy" decoding="async" />
+      </div>
+      <figcaption class="fig__cap">
+        <span class="fig__label">Fig. 02</span>
+        <span class="fig__text">
+          Channel Importance (CI) scores for base and new tasks on FGVC-Aircraft (a–b) and
+          EuroSAT (c–d). Prompt tuning shifts channel importance toward base-specific knowledge;
+          DePT moves the CI-Base : CI-New ratio back toward the Oracle.
+        </span>
+      </figcaption>
+    </figure>
+
+    <div class="prose motivation__prose">
+      <motivation />
+    </div>
+  </section>
 </template>
 
 <style scoped>
-
-.caption-img {
-    width: 100%;
-    margin: 20px 0;
-    border-radius: 12px;
-    border: 1px solid var(--pcd-border);
-    box-shadow: var(--pcd-shadow-soft);
+.motivation__prose {
+  margin-top: 1.8rem;
 }
-
 </style>

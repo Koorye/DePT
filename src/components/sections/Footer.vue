@@ -1,55 +1,60 @@
 <template>
-  <footer class="site-footer">
-    <div class="footer-line"></div>
-    <div class="footer-content">
-      <span>© 2024 DePT · Decoupled Prompt Tuning</span>
-      <span class="footer-divider">|</span>
-      <a href="https://koorye.github.io/home/" target="_self">Homepage</a>
-      <span class="footer-divider">|</span>
-      <a href="https://github.com/Koorye/DePT/" target="_blank">GitHub</a>
-      <span class="footer-divider">|</span>
-      <a href="https://arxiv.org/abs/2309.07439" target="_blank">arXiv</a>
+  <footer class="footer">
+    <div class="footer__inner shell">
+      <p class="footer__copy">© 2024 Ji Zhang · DePT: Decoupled Prompt Tuning</p>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="https://koorye.github.io/home/">Homepage</a>
+        <a href="https://github.com/Koorye/DePT" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://arxiv.org/abs/2309.07439" target="_blank" rel="noopener noreferrer">arXiv</a>
+        <a href="#top">Back to top</a>
+      </nav>
     </div>
   </footer>
 </template>
 
 <style scoped>
-
-.site-footer {
-  margin-top: 64px;
-  padding: 28px 16px 36px;
-  text-align: center;
+.footer {
+  border-top: 1px solid var(--line);
+  background: var(--paper);
 }
 
-.footer-line {
-  width: min(720px, 80%);
-  height: 1px;
-  margin: 0 auto 20px;
-  background: linear-gradient(90deg, transparent, var(--pcd-border), transparent);
-}
-
-.footer-content {
-  font-family: 'Inter', 'Noto Sans', sans-serif;
-  font-size: 14px;
-  color: var(--pcd-muted);
+.footer__inner {
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.5rem 1.7rem;
+}
+
+.footer__copy {
+  margin: 0;
+  color: var(--ink-mute);
+  font-size: 0.78rem;
+}
+
+.footer__links {
+  display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  gap: 0.5rem 1.15rem;
 }
 
-.footer-divider {
-  color: var(--pcd-border);
+.footer__links a {
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 450;
 }
 
-.footer-content a {
-  color: var(--pcd-muted);
-  transition: color 0.2s ease;
+.footer__links a:hover {
+  color: var(--accent);
 }
 
-.footer-content a:hover {
-  color: var(--pcd-accent);
+@media (max-width: 640px) {
+  .footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding-block: 1.25rem 1.4rem;
+  }
 }
-
 </style>

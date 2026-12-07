@@ -1,29 +1,26 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
-import { FullScreen, Close } from '@element-plus/icons-vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import SectionHead from '../SectionHead.vue'
 
-// 海报地址（public 目录）
-const poster = './poster.webp'
+const poster = import.meta.env.BASE_URL + 'poster.webp'
 
-// 海报灯箱状态
-const lightboxVisible = ref(false)
-const posterZoomed = ref(false)
+const visible = ref(false)
+const zoomed = ref(false)
 
-const openPoster = () => {
-  lightboxVisible.value = true
-  posterZoomed.value = false
+const open = () => {
+  visible.value = true
+  zoomed.value = false
   document.body.style.overflow = 'hidden'
 }
 
-const closePoster = () => {
-  lightboxVisible.value = false
-  posterZoomed.value = false
+const close = () => {
+  visible.value = false
+  zoomed.value = false
   document.body.style.overflow = ''
 }
 
-// ESC 关闭灯箱
-const onKeydown = (e) => {
-  if (e.key === 'Escape' && lightboxVisible.value) closePoster()
+const onKeydown = (event) => {
+  if (event.key === 'Escape' && visible.value) close()
 }
 
 onMounted(() => window.addEventListener('keydown', onKeydown))
@@ -34,204 +31,178 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div id="poster" v-animate-onscroll="'animated fadeInUp'">
-    <el-row justify="center">
-      <h1 class="section-title">Poster</h1>
-    </el-row>
+  <section id="poster" class="sec">
+    <SectionHead
+      index="01"
+      kicker="Poster"
+      title="The paper at a glance"
+      lede="The full argument, method and results on a single sheet."
+    />
 
-    <el-row justify="center">
-      <el-col :xs="28" :sm="24" :md="20" :lg="16" :xl="12">
-        <div class="poster-frame" @click="openPoster">
-          <img :src="poster" alt="DePT Poster" />
-          <div class="poster-overlay">
-            <span class="poster-zoom-btn">
-              <el-icon :size="15"><FullScreen /></el-icon>
-              Click to View Fullscreen
-            </span>
-          </div>
-        </div>
-      </el-col>
-    </el-row>
+    <figure class="fig poster">
+      <button class="poster__open" type="button" aria-label="Open the poster fullscreen" @click="open">
+        <img :src="poster" alt="DePT: Decoupled Prompt Tuning — CVPR 2024 poster" width="2000" height="1212" loading="lazy" decoding="async" />
+        <span class="poster__hint">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4" fill="none" stroke="currentColor"
+              stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          View fullscreen
+        </span>
+      </button>
+      <figcaption class="fig__cap">
+        <span class="fig__label">Fig. 01</span>
+        <span class="fig__text">Click to open the poster; click the image again to inspect it at full size.</span>
+      </figcaption>
+    </figure>
 
-    <!-- 海报全屏灯箱 -->
     <Teleport to="body">
       <Transition name="lightbox">
-        <div v-if="lightboxVisible" class="poster-lightbox" @click.self="closePoster">
-          <button class="lightbox-close" aria-label="Close" @click="closePoster">
-            <el-icon :size="20"><Close /></el-icon>
+        <div v-if="visible" class="lightbox" @click.self="close">
+          <button class="lightbox__close" type="button" aria-label="Close poster" @click="close">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" />
+            </svg>
           </button>
-          <div class="lightbox-body">
+          <div class="lightbox__body">
             <img
               :src="poster"
-              :class="{ 'is-zoomed': posterZoomed }"
-              :style="{ cursor: posterZoomed ? 'zoom-out' : 'zoom-in' }"
-              alt="DePT Poster"
-              @click="posterZoomed = !posterZoomed"
+              alt="DePT: Decoupled Prompt Tuning — CVPR 2024 poster"
+              :class="{ 'is-zoomed': zoomed }"
+              @click="zoomed = !zoomed"
             />
           </div>
         </div>
       </Transition>
     </Teleport>
-  </div>
+  </section>
 </template>
 
 <style scoped>
+.poster {
+  margin-top: 1.2rem;
+}
 
-/* 海报展示卡片 */
-.poster-frame {
+.poster__open {
   position: relative;
-  border-radius: 16px;
-  padding: 10px;
-  background: linear-gradient(135deg, #f4f8ff 0%, #eaf1fe 100%);
-  border: 1px solid #e0eafc;
-  box-shadow: 1px 1px 4px 1px #afafaf;
-  cursor: zoom-in;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-  overflow: hidden;
-  margin: 20px 0;
-}
-
-.poster-frame:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(50, 115, 220, 0.3);
-}
-
-.poster-frame img {
   display: block;
   width: 100%;
-  border-radius: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  overflow: hidden;
+  cursor: zoom-in;
 }
 
-/* 悬浮遮罩与放大提示 */
-.poster-overlay {
+.poster__open img {
+  width: 100%;
+  display: block;
+  transition: transform var(--dur-3) var(--ease);
+}
+
+.poster__open:hover img {
+  transform: scale(1.008);
+}
+
+.poster__hint {
   position: absolute;
-  inset: 10px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(15, 30, 60, 0);
-  opacity: 0;
-  transition: opacity 0.3s ease, background 0.3s ease;
-}
-
-.poster-frame:hover .poster-overlay {
-  opacity: 1;
-  background: rgba(15, 30, 60, 0.35);
-}
-
-.poster-zoom-btn {
+  right: 0.8rem;
+  bottom: 0.8rem;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 22px;
-  border-radius: 999px;
+  gap: 0.4rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
   background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  color: #3273dc;
-  font-family: 'Google Sans', sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
-  transform: translateY(6px);
-  transition: transform 0.3s ease;
+  color: var(--ink-soft);
+  font-family: var(--ff-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--dur-2) var(--ease), transform var(--dur-2) var(--ease);
 }
 
-.poster-frame:hover .poster-zoom-btn {
+.poster__hint svg {
+  width: 12px;
+  height: 12px;
+}
+
+.poster__open:hover .poster__hint,
+.poster__open:focus-visible .poster__hint {
+  opacity: 1;
   transform: translateY(0);
 }
 
-/* 手机端样式处理 */
-@media (max-width: 600px) {
-  .poster-frame {
-    padding: 6px;
-    border-radius: 12px;
-  }
-
-  .poster-frame img {
-    border-radius: 8px;
-  }
-
-  .poster-overlay {
-    inset: 6px;
-    border-radius: 8px;
-  }
-
-  .poster-zoom-btn {
-    padding: 7px 14px;
-    font-size: 13px;
-  }
-}
-
-</style>
-
-<style>
-
-/* 灯箱挂载在 body 下，需要使用全局样式 */
-.poster-lightbox {
+/* Lightbox */
+.lightbox {
   position: fixed;
   inset: 0;
-  z-index: 3000;
-  background: rgba(10, 16, 28, 0.9);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  z-index: 400;
   display: flex;
+  background: rgba(10, 16, 24, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 
-.poster-lightbox .lightbox-body {
+.lightbox__body {
   width: 100%;
   height: 100%;
+  padding: 3.6rem 1.5rem 1.5rem;
   overflow: auto;
-  padding: 64px 24px 40px;
-  box-sizing: border-box;
   display: flex;
 }
 
-.poster-lightbox .lightbox-body img {
+.lightbox__body img {
   margin: auto;
-  width: min(92vw, 1500px);
-  border-radius: 8px;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  width: min(94vw, 1560px);
+  border-radius: 0;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+  cursor: zoom-in;
 }
 
-.poster-lightbox .lightbox-body img.is-zoomed {
-  width: 230vw;
+.lightbox__body img.is-zoomed {
+  width: 190vw;
   max-width: none;
+  cursor: zoom-out;
 }
 
-.poster-lightbox .lightbox-close {
+.lightbox__close {
   position: fixed;
-  top: 18px;
-  right: 22px;
-  z-index: 3001;
-  width: 44px;
-  height: 44px;
-  border: none;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(6px);
-  color: #fff;
-  cursor: pointer;
+  top: 1rem;
+  right: 1.2rem;
+  z-index: 401;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.25s ease, transform 0.25s ease;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+  transition: background var(--dur-2) var(--ease), transform var(--dur-2) var(--ease);
 }
 
-.poster-lightbox .lightbox-close:hover {
-  background: rgba(255, 255, 255, 0.28);
+.lightbox__close:hover {
+  background: rgba(255, 255, 255, 0.22);
   transform: rotate(90deg);
 }
 
-/* 灯箱过渡动画 */
-.lightbox-enter-active,
-.lightbox-leave-active {
-  transition: opacity 0.28s ease;
+.lightbox__close svg {
+  width: 15px;
+  height: 15px;
 }
 
-.lightbox-enter-active .lightbox-body img,
-.lightbox-leave-active .lightbox-body img {
-  transition: transform 0.28s ease;
+.lightbox-enter-active,
+.lightbox-leave-active {
+  transition: opacity var(--dur-3) var(--ease);
 }
 
 .lightbox-enter-from,
@@ -239,30 +210,14 @@ onBeforeUnmount(() => {
   opacity: 0;
 }
 
-.lightbox-enter-from .lightbox-body img,
-.lightbox-leave-to .lightbox-body img {
-  transform: scale(0.95);
-}
-
-@media (max-width: 600px) {
-  .poster-lightbox .lightbox-body {
-    padding: 56px 10px 24px;
+@media (max-width: 640px) {
+  .poster__hint {
+    opacity: 1;
+    transform: none;
   }
 
-  .poster-lightbox .lightbox-body img {
-    width: 94vw;
-  }
-
-  .poster-lightbox .lightbox-body img.is-zoomed {
-    width: 260vw;
-  }
-
-  .poster-lightbox .lightbox-close {
-    top: 12px;
-    right: 14px;
-    width: 38px;
-    height: 38px;
+  .lightbox__body {
+    padding: 3.2rem 0.6rem 1rem;
   }
 }
-
 </style>
