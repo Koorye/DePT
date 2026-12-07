@@ -38,6 +38,7 @@ defineProps({
 .credits__inner {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr);
+  align-items: baseline;
   gap: 0.9rem;
 }
 
@@ -87,6 +88,7 @@ defineProps({
 
   .credits__inner {
     grid-template-columns: minmax(0, 1fr);
+    align-items: start;
     gap: 0.35rem;
   }
 }
