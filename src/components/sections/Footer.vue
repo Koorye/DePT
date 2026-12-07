@@ -9,7 +9,7 @@
         <a href="#top">Back to top</a>
       </nav>
       <p class="footer__credit">
-        Project page and figures by
+        Project page by
         <a href="https://koorye.github.io/home/" target="_blank" rel="noopener noreferrer">Shihan Wu</a>.
         Author contributions: led the motivation, method, experiments, and figures; official author
         order follows the published paper.
