@@ -13,7 +13,6 @@ defineProps({
           Project page by
           <a href="https://koorye.github.io/home/" target="_blank" rel="noopener noreferrer">Shihan Wu</a>,
           {{ roleText }} of this work. He led the motivation, method, experiments, and all figures.
-          Official author order follows the published paper.
         </p>
         <a
           class="credits__link"
