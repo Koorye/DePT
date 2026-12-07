@@ -1,157 +1,120 @@
-# DePT: Decoupled Prompt Tuning
+<h1 align="center">DePT: Decoupled Prompt Tuning</h1>
+<p align="center"><strong>CVPR 2024</strong> · Breaking the base-new tradeoff</p>
 
-Our DePT established the following remarkable results without borrowing Extra Knowledge from stronger models (e.g., via KD) or employing extra Data Augmentation strategies.
+<p align="center">
+  <a href="https://koorye.github.io/DePT/">Project page</a> ·
+  <a href="https://arxiv.org/abs/2309.07439">arXiv</a> ·
+  <a href="https://arxiv.org/pdf/2309.07439">PDF</a> ·
+  <a href="https://github.com/Koorye/DePT">Code</a>
+</p>
 
-Offical implementation of the paper [DePT: Decoupled Prompt Tuning](https://arxiv.org/abs/2309.07439).
+<p align="center"><strong>Co-first author &amp; lead developer:</strong> <a href="https://koorye.github.io/home/">Shihan Wu</a> · <a href="mailto:shihan.wu.koorye@outlook.com">shihan.wu.koorye@outlook.com</a></p>
 
-**Note:** We are doing our best to improve this work. If you have any questions or suggestions, please feel free to create an issue in this repo or contact us at jizhang.jim@gmail.com.
+**TL;DR:** DePT decouples base-specific knowledge from feature channels, improving six prompt-tuning baselines — **+2.11 H** on CoOp — with no base-new tradeoff and about **2 MB** extra memory.
 
-----
+## News
 
-# News
+- **Feb 27, 2024** — DePT is accepted to **CVPR 2024**.
+- **Nov 5, 2023** — Training and evaluation code released.
+- **Sep 14, 2023** — Paper available on arXiv.
 
-- (Feb. 27, 2024)
-  
-  - Our paper is accepted at CVPR 2024!
+## Overview
 
-- (Nov. 05, 2023)
-  
-  - Training and evaluation codes for DePT are released.
+Prompt tuning faces a **base-new tradeoff (BNT)**: the better a model fits the base task, the worse it generalizes to new tasks, and vice versa. DePT traces this to a **channel bias issue**: base-specific knowledge occupies most feature channels, causing task-shared knowledge to collapse.
 
-- (Sep. 14, 2023)
-  
-  - Our paper is published on arXiv.
+**DePT** decouples base-specific knowledge into an isolated feature space while keeping task-shared knowledge in the original space. It is orthogonal to existing prompt-tuning methods, so it can be added to any of them; at inference on new tasks, only the ITM head is used.
 
-----
+<p align="center">
+  <img src="examples/framework.png" alt="Overview of DePT" width="92%" />
+</p>
 
-# Highlights
+### How it works
 
-> **Abstract** Prompt tuning has shown great success in adapting large vision-language pre-trained models to downstream tasks. A plethora of methods have been proposed to tackle the base- new tradeoff (BNT) dilemma, i.e., the better the adapted model generalizes to the base (a.k.a. target) task, the worse it generalizes to new tasks, and vice versa. Despite this, the BNT problem is still far from being resolved and its underlying mechanisms are poorly understood. In this work, we bridge this gap by proposing Decoupled Prompt Tuning (DePT), a first framework tackling the BNT problem from a feature decoupling perspective. Specifically, through an in-depth analysis on the learned features of the base and new tasks, we observe that the BNT stems from a channel bias issue, i.e., the vast majority of feature channels are occupied by base-specific knowledge, resulting in the collapse oftask-shared knowledge important to new tasks. To address this, DePT decouples base-specific knowledge from feature channels into an isolated feature space during prompt tuning, so as to maximally preserve task-shared knowledge in the original feature space for achieving better zero-shot generalization on new tasks. DePT is orthogonal to existing prompt tuning methods, hence it can tackle the BNT problem for all of them. Extensive experiments on 11 datasets show the strong flexibility and effectiveness of DePT.
+1. **Decouple.** A channel-wise transform `f′ = γ ⊙ f + β` and a linear classifier form the CAT head, which isolates base-specific knowledge.
+2. **Preserve.** The standard ITM head keeps image-text alignment and task-shared knowledge in the original feature space.
+3. **Fuse.** Train with `L = λL_CAT + (1−λ)L_ITM`; on the base task, fuse `p = λp_CAT + (1−λ)p_ITM` with `λ = 0.7`; new tasks use the ITM head alone.
 
-![Framework](examples/framework.png)
+## Results
 
-----
+DePT improves all six prompt-tuning baselines on base and new tasks, with no performance tradeoff.
 
-# Main Contributions
+### Base-to-new
 
-> 1. We provide an insightful view to analyze the BNT problem in prompt tuning, and for the first time reveal that the BNT stems from the channel bias issue.
-> 2. We propose the DePT framework to tackle the BNT problem from a feature decoupling perspective, and DePT is orthogonal to existing prompt tuning methods. 
-> 3. We perform experiments on 11 diverse datasets and show that DePT consistently enhances the performance of a broad spectrum of baseline methods.
+<p align="center">
+  <img src="examples/base_to_new_performance.png" alt="Base-to-new results with and without DePT" width="92%" />
+</p>
 
-----
+On CoOp, DePT improves Base / New / H from **81.50 / 69.77 / 75.18** to **83.66 / 71.82 / 77.29** — **+2.16 / +2.05 / +2.11**. It also improves CoCoOp, KgCoOp, MaPLe, VPT and PromptSRC.
 
-# Flexibility and Effectiveness
+### Cross-dataset
 
-Our DePT is orthogonal to both prompt tuning and adapter tuning approaches, therefore can be used as a plugin to improve all of them.
+<p align="center">
+  <img src="examples/cross_dataset_performance.png" alt="Cross-dataset results" width="92%" />
+</p>
 
-<div align="center">
-  <img src="examples/performance.png" width="40%" />
-</div>
+With ImageNet as the source, CoOp improves from **71.80 → 72.63** on the source and from **64.40 → 65.02** averaged over ten target datasets.
 
-**Base-to-New Generalization Performance**
+### Domain and few-shot
 
-![Base-to-New Generalization](examples/base_to_new_performance.png)
+<p align="center">
+  <img src="examples/domain_generalization_performance.png" alt="Domain generalization results" width="49%" />
+  <img src="examples/few_shot_performance.png" alt="Few-shot results" width="49%" />
+</p>
 
-**Cross-Dataset Generalization Performance**
+The gains persist under domain shift and at 4, 8 and 16 shots. The extra cost is only `(2 + N/2)K` parameters and about **2 MB** of memory; training and inference time are unchanged at the reported precision.
 
-![Cross-Dataset Generalization](examples/cross_dataset_performance.png)
+## Quick start
 
-----
+```bash
+git clone https://github.com/Koorye/DePT.git
+cd DePT
 
-# Installation
-
-This codebase is tested on Ubuntu 20.04.2 LTS with python 3.8. Follow the below steps to create environment and install dependencies.
-
-Setup conda environment (recommended).
-
-**Create a conda environment**
-
-```
 conda create -y -n dept python=3.8
 conda activate dept
-```
 
-**Install torch (requires version >= 1.8.1) and torchvision**
+pip install torch==1.9.0+cu111 torchvision==0.10.0+cu111 torchaudio==0.9.0 \
+  -f https://download.pytorch.org/whl/torch_stable.html
 
-```
-pip install torch==1.9.0+cu111 torchvision==0.10.0+cu111 torchaudio==0.9.0 -f https://download.pytorch.org/whl/torch_stable.html
-```
-
-**Install dassl**
-
-```
 git clone https://github.com/KaiyangZhou/Dassl.pytorch.git
-cd Dassl.pytorch/
+cd Dassl.pytorch
 pip install -r requirements.txt
 python setup.py develop
-```
-
-**Install DePT**
-
-```
 cd ..
-
-git clone https://github.com/koorye/DePT.git
-cd DePT/
 
 pip install -r requirements.txt
 pip install setuptools==59.5.0
 ```
 
-----
+Prepare the datasets with [DATASETS.md](datasets/DATASETS.md), set `DATA` and the paths in `configs.py`, then run:
 
-# Data preparation
-
-Please follow the instructions at [DATASETS.md](datasets/DATASETS.md) to prepare all datasets.
-
-----
-
-# Training and Evaluation
-
-We provide parallel running script `parallel_runner.py` for each prompting variant including CoOp (w/ DePT), CoCoOp (w/ DePT), KgCoOp (w/ DePT), MaPLe (w/ DePT). Make sure to configure the dataset paths in environment variable DATA and run the commands from the main directory.
-
-**Base to New Generalization**
-
-```
-# Running CoOp (w/ DePT)
+```bash
 python parallel_runner.py --cfg coop
 python parallel_runner.py --cfg coop_dept
 
-# Running CoCoOp (w/ DePT)
 python parallel_runner.py --cfg cocoop
 python parallel_runner.py --cfg cocoop_dept
 
-# Running KgCoOp (w/ DePT)
 python parallel_runner.py --cfg kgcoop
 python parallel_runner.py --cfg kgcoop_dept
 
-# Running MaPLe (w/ DePT)
 python parallel_runner.py --cfg maple
 python parallel_runner.py --cfg maple_dept
 ```
 
-After running, the output will be in the `outputs/` directory, the results will be tallied in the `results/` directory as csv, and a mail will be sent to email address.
+## Citation
 
-If you want to add your own models, you'll need to write your models in the `trainers/` directory and register them in dassl, then configure the settings in the `configs/` directory and `train.py` file, and add your new tasks to the `configs.py` file. Then you can run `python parallel_runner.py --cfg your_model` to run our own model.
-
-----
-
-# Citation
-
-If you use our work, please consider citing
-
-```
+```bibtex
 @inproceedings{zhang2024dept,
-  title={Dept: Decoupled prompt tuning},
-  author={Zhang, Ji and Wu, Shihan and Gao, Lianli and Shen, Heng Tao and Song, Jingkuan},
-  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
-  pages={12924--12933},
-  year={2024}
-}v
+  title     = {DePT: Decoupled Prompt Tuning},
+  author    = {Zhang, Ji and Wu, Shihan and Gao, Lianli and Shen, Heng Tao and Song, Jingkuan},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  pages     = {12924--12933},
+  year      = {2024}
+}
 ```
 
-----
+Project by [Shihan Wu](https://koorye.github.io/home/), a co-first author of this work. He led the motivation, method, experiments, and all figures.
 
-# Acknowledgements
+## Acknowledgements
 
-Our code is based on [CoOp, CoCoOp](https://github.com/KaiyangZhou/CoOp), [KgCoOp](https://github.com/htyao89/KgCoOp) and [MaPLe](https://github.com/muzairkhattak/multimodal-prompt-learning) repositories. We thank the authors for releasing their code. If you use our model and code, please consider citing these works as well.
+Our code is based on [CoOp, CoCoOp](https://github.com/KaiyangZhou/CoOp), [KgCoOp](https://github.com/htyao89/KgCoOp), and [MaPLe](https://github.com/muzairkhattak/multimodal-prompt-learning). We thank the authors for releasing their code.
